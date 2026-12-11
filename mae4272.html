@@ -1,0 +1,47 @@
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAE 4272 - Audrey Garon</title>
+  <link rel="stylesheet" href="https://use.typekit.net/nfa3krv.css">
+  <link href="css/index.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <div class="centered">
+    <h1>Audrey Garon</h1>
+  </div>
+  <div class="menu">
+    <a href="organic-robotics-lab.html">Organic Robotics Lab</a>
+    <a href="mit-csail.html">MIT CSAIL</a>
+    <a href="boston-centerless.html">Boston Centerless</a>
+    <a href="open-design-project.html">Open Design Project</a>
+    <a href="mae3260.html">MAE 3260</a>
+    <a href="mae3270.html">MAE 3270</a>
+    <a href="mae3230.html">MAE 3230</a>
+    <a href="mae3240.html">MAE 3240</a>
+    <a href="mae3780.html">MAE 3780</a>
+    <a href="mae4300.html">MAE 4300</a>
+    <a class="current" href="mae4272.html">MAE 4272</a>
+    <a href="about.html">About</a>
+  </div>
+
+  <main>
+    <div class="row" style="justify-content:center;">
+      <div class="image" style="max-width:1200px; width:100%; display:flex; justify-content:center; padding:0; background:transparent;">
+        <img src="img/mae4272.png" alt="Power coefficient vs. tip speed ratio at three wind speeds" style="max-width:1200px; width:100%; max-height:none; height:auto; display:block; margin:2rem auto;">
+      </div>
+    </div>
+    <div class="row">
+      <div class="padded">
+        <p>We designed a three-blade rotor for a small horizontal-axis wind turbine tested in Cornell's Upson 256 wind tunnel, with the goal of extracting as much shaft power as possible at a fixed operating point of 2000 RPM in a 5 m/s wind, a tip speed ratio of 7.45. We set a target power coefficient of 0.30. The design had to fit a 6-inch blade radius and a 2-inch axial envelope, mount to the existing hub, survive SLA printing in Accura 25, and stay inside the magnetic particle brake's limits of 0.035 N·m and 3500 RPM.</p>
+        <p>We selected the SG6043 airfoil over the legacy NACA 4412 for roughly 18% higher peak lift-to-drag at Reynolds numbers of 50,000 and 100,000 and a higher design lift coefficient, 1.37 against 1.14. Higher L/D matters because drag acts as counter-torque, and a higher lift coefficient delivers the required lift from less blade area. We ruled out the more efficient Vergey BW-3 after finding it would not print reliably, and settled on a 10% thickness ratio as a balance between section stiffness and boundary-layer growth. Twist came from ideal blade theory, taking the local inflow angle as arctan(2/3λ<sub>r</sub>) and subtracting an 8° design angle of attack to get local pitch. Chord came from combining Betz momentum theory with blade element theory, producing a 3:1 taper from root to tip that also reduces root bending moment. Structural estimates gave a peak torque of 0.0286 N·m and a root bending stress of 4.12 MPa against the material's 57 MPa flexural limit, factors of safety of 1.22 on the brake and 13.8 on the blade.</p>
+        <p>We tested the printed rotor at three wind tunnel fan settings, 4.49, 5.09 and 6.22 m/s, raising brake torque in single-direction steps to avoid brake hysteresis until the rotor stalled at each speed. From rotation rate, applied torque and pitot velocity we computed shaft power, power coefficient and tip speed ratio. Peak power was 1.592 W at 2171 RPM and 6.22 m/s, near the 2000 RPM design speed, and the blades cleared every geometric, structural and brake constraint with no damage. We did not meet the power coefficient target: the best value was 0.111, falling to 0.027 at the lowest wind speed. The main cause was a Reynolds number mismatch, since we selected the airfoil on polar data at 50,000 to 100,000 while the tunnel ran at 25,000 to 35,000, where laminar separation and viscous drag rise sharply. All three runs peaked and stalled within 0.06 of the same tip speed ratio despite nearly 600 RPM between their stall speeds, which confirms the twist distribution held angle of attack consistent across conditions.</p>
+        <p>I wrote the structural considerations section of our quality assurance submission, developing the estimates that showed the design would survive testing. That meant predicting maximum rotor torque from actuator disc theory and checking it against the magnetic particle brake's 0.035 N·m limit, then taking the aerodynamic thrust through to a root bending moment and a peak stress of 4.12 MPa against Accura 25's 57 MPa flexural strength, a factor of safety of 13.8. The prediction held: the blades came through every tunnel run with no cracking or trailing-edge damage. For the final report I wrote the executive summary and the context, objectives and constraints section, which required fixing the design operating point and power coefficient target and setting out the geometric, structural and instrumentation limits the blade had to satisfy.</p>
+      </div>
+    </div>
+  </main>
+
+</body>
+
+</html>
